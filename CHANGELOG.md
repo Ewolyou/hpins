@@ -20,7 +20,7 @@
 ## v0.1
 - initial release
 - `update` command added
-- status message added: [ OK ]
+- status message added: "[ OK ]"
 - removed broken loading bars that appeared in the `install` command's stages
 ## v0.0
 - first version
