@@ -5,7 +5,7 @@
 
 ## Features (for the latest version)
 - `install` command to install packages
-- `remove` command to remove packages installed with HPINS
+- `remove` command to remove packages installed by HPINS
 - `source` command to download the raw package archive to your current working directory without extracting or registering it
 - `update` command to update the repository database and check for any upgradable packages (using semantic versioning)
 - `upgrade` command to upgrade up to 200 packages
@@ -28,12 +28,13 @@
 ### HPINS Folder Structure (Client Side)
       ~/.hpins/
         |
-        ├────── repo.list (automatically added and updated by the `update` command)
-        ├────── installed.list (automatically added by the `update` command and updated by the `install`, `remove`, and `upgrade` commands)
-        └────── repo.url (optional file for custom URLs)
+        ├─── repo.list (automatically added and updated by the `update` command)
+        ├─── installed.list (automatically added by the `update` command and updated by the `install`, `remove`, and `upgrade` commands)
+        └─── repo.url (optional file for custom URLs)
 #### `repo.list` Structure (Server Side)
 ```repo.list
 <pkg_name> <pkg_version> <pkg_tar_sha256sum>
+[same for the rest of the packages]
 ```
       
 ### Package Structure
@@ -72,56 +73,11 @@ sudo dnf install openssl-devel
 **Compile:**
 Make sure you have a C compiler installed such as GCC or Clang, I will use GCC for the example.
 ```sh
-gcc hpins_v0.X.c -o hpins -lssl -lcrypto`
+gcc hpins_v0.X.c -o hpins -lssl -lcrypto
 ```
 (replace X with the actual version number)
 You can run it by typing `./hpins` in the directory the compiled binary is in.
-But for convenience, you can install it system-wide (with `sudo`) or locally (per-user install):
-**System-wide Install:**
-```sh
-sudo mv hpins /usr/local/bin/hpins
-```
-**Local Install (per-user):**
-```sh
-mv hpins ~/.local/bin/hpins
-```
-Both assume that the compiled HPINS binary is in your current working directory.
-If you don't have `~/.local/bin/`, you can create it with:
-```sh
-mkdir -p ~/.local/bin
-```
-Check if `~/.local/bin/` and `/usr/local/bin/` is in your `PATH`:
-```sh
-echo "$PATH" | tr ':' '\n'
-```
-If you can see `/home/<your_username>/.local/bin` and `/usr/local/bin`, then you have installed HPINS!
-If you can't see them, you should add it to `~/.bashrc` or `~/.zshrc` (local, per-user):
-
-If only `~/.local/bin` is missing:
-
-**Bash:**
-```sh
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
-source ~/.bashrc
-```
-**Zsh:**
-```sh
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
-source ~/.zshrc
-```
-If `/usr/local/bin` is also missing (or only this missing), then (also) run:
-
-**Bash:**
-```sh
-echo 'export PATH="/usr/local/bin:$PATH"' >> ~/.bashrc
-source ~/.bashrc
-```
-**Zsh:**
-```sh
-echo 'export PATH="/usr/local/bin:$PATH"' >> ~/.zshrc
-source ~/.zshrc
-```
-Once it's installed successfully, you can just type `hpins` and it should work. After that, the program should help you with using it correctly.
+But for convenience, you can install it system-wide (with `sudo`) or locally (per-user install): [System-wide / Local install guide](INSTALL_GUIDE2.md)
 
 ---
 
